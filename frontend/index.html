@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xdemo — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="left-sidebar" aria-label="Primary navigation">
+      <div class="brand-row">
+        <button class="brand-btn" id="brandHomeBtn" title="Xdemo Home" aria-label="Xdemo Home">𝕏</button>
+        <button class="auth-pill-btn" id="openAuthBtn" type="button">Sign in</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-screen="home">
+          <span class="nav-icon">⌂</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-screen="explore">
+          <span class="nav-icon">#</span>
+          <span class="nav-label">Explore</span>
+        </button>
+        <button class="nav-item" data-screen="notifications">
+          <span class="nav-icon">♡</span>
+          <span class="nav-label">Notifications</span>
+          <span class="badge" id="notifBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-screen="messages">
+          <span class="nav-icon">✉</span>
+          <span class="nav-label">Messages</span>
+        </button>
+        <button class="nav-item" data-screen="grok">
+          <span class="nav-icon">✦</span>
+          <span class="nav-label">Grok</span>
+        </button>
+        <button class="nav-item" data-screen="bookmarks">
+          <span class="nav-icon">🔖</span>
+          <span class="nav-label">Bookmarks</span>
+        </button>
+        <button class="nav-item" data-screen="profile">
+          <span class="nav-icon">◎</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+
+      <button class="post-cta-btn" id="openComposerBtn" type="button">Post</button>
+
+      <button class="account-card" id="accountCardBtn" type="button">
+        <div class="avatar" id="sidebarAvatar">S</div>
+        <div class="account-meta">
+          <div class="account-name" id="sidebarName">Guest</div>
+          <div class="account-handle" id="sidebarHandle">@guest</div>
+        </div>
+        <span class="more-dots">⋯</span>
+      </button>
+    </aside>
+
+    <main class="center-column">
+      <section class="screen active" id="screen-home">
+        <header class="sticky-header">
+          <h1 class="page-title">Home</h1>
+          <div class="feed-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="foryou" role="tab">For you</button>
+            <button class="tab-btn" data-tab="following" role="tab">Following</button>
+          </div>
+        </header>
+
+        <form class="inline-composer" id="inlineComposerForm">
+          <div class="avatar" id="composerAvatar">S</div>
+          <div class="composer-body">
+            <textarea
+              id="inlinePostInput"
+              rows="2"
+              maxlength="280"
+              placeholder="What is happening in sports, music, fashion, or finance?"
+            ></textarea>
+            <div class="composer-footer">
+              <span class="char-count" id="inlineCharCount">280</span>
+              <button class="primary-btn" type="submit">Post</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="feed-list" id="homeFeedList"></div>
+      </section>
+
+      <section class="screen" id="screen-explore">
+        <header class="sticky-header">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="exploreSearchInput" placeholder="Search posts, #hashtags, or @handles" />
+          </div>
+        </header>
+        <div class="explore-trends" id="exploreTrendsList"></div>
+        <div class="feed-list" id="exploreFeedList"></div>
+      </section>
+
+      <section class="screen" id="screen-notifications">
+        <header class="sticky-header">
+          <h1 class="page-title">Notifications</h1>
+        </header>
+        <div class="list-stack" id="notificationsList"></div>
+      </section>
+
+      <section class="screen" id="screen-messages">
+        <header class="sticky-header">
+          <h1 class="page-title">Messages</h1>
+        </header>
+        <div class="dm-layout">
+          <div class="dm-threads" id="dmThreadList"></div>
+          <div class="dm-panel">
+            <div class="dm-header" id="dmActiveHeader">Select a conversation</div>
+            <div class="dm-messages" id="dmMessagesList"></div>
+            <form class="dm-form" id="dmSendForm">
+              <input type="text" id="dmInput" placeholder="Start a message" autocomplete="off" />
+              <button class="primary-btn" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-grok">
+        <header class="sticky-header">
+          <h1 class="page-title">Grok</h1>
+        </header>
+        <div class="grok-chat" id="grokMessages">
+          <p class="empty-msg">
+            Ask Grok about trending topics like #Football, #Fashion, #Music, #Finance, or #Celebrities.
+          </p>
+        </div>
+        <form class="grok-form" id="grokForm">
+          <input type="text" id="grokInput" placeholder="Ask Grok anything..." autocomplete="off" />
+          <button class="primary-btn" type="submit">Ask</button>
+        </form>
+      </section>
+
+      <section class="screen" id="screen-bookmarks">
+        <header class="sticky-header">
+          <h1 class="page-title">Bookmarks</h1>
+        </header>
+        <div class="feed-list" id="bookmarksFeedList"></div>
+      </section>
+
+      <section class="screen" id="screen-profile">
+        <header class="sticky-header row-header">
+          <h1 class="page-title" id="profileHeaderName">Profile</h1>
+          <button class="secondary-btn" id="editProfileBtn" type="button">Edit profile</button>
+        </header>
+        <div class="profile-banner"></div>
+        <div class="profile-details">
+          <div class="profile-avatar-row">
+            <div class="avatar avatar-lg" id="profileAvatar">S</div>
+          </div>
+          <div class="profile-name" id="profileName">Guest</div>
+          <div class="profile-handle" id="profileHandle">@guest</div>
+          <p class="profile-bio" id="profileBio">No bio yet.</p>
+          <div class="profile-stats">
+            <span><strong id="profileFollowingCount">0</strong> Following</span>
+            <span><strong id="profileFollowersCount">0</strong> Followers</span>
+          </div>
+        </div>
+        <div class="feed-list" id="profilePostsList"></div>
+      </section>
+
+      <section class="screen" id="screen-thread">
+        <header class="sticky-header row-header">
+          <button class="back-btn" id="threadBackBtn" type="button">← Back</button>
+          <h1 class="page-title">Post</h1>
+        </header>
+        <div id="threadMainPost"></div>
+        <form class="reply-form" id="threadReplyForm">
+          <input type="text" id="threadReplyInput" placeholder="Post your reply" autocomplete="off" />
+          <button class="primary-btn" type="submit">Reply</button>
+        </form>
+        <div class="feed-list" id="threadRepliesList"></div>
+      </section>
+    </main>
+
+    <aside class="right-sidebar" aria-label="Trends and suggestions">
+      <div class="search-wrap rail-search">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="railSearchInput" placeholder="Search" />
+      </div>
+
+      <div class="rail-card">
+        <h2 class="rail-title">Today's News</h2>
+        <div class="news-item">
+          <div class="news-meta">Sports · Live</div>
+          <div class="news-headline">Late derby winner shakes up title race</div>
+        </div>
+        <div class="news-item">
+          <div class="news-meta">Music · Charts</div>
+          <div class="news-headline">Arena tour encores drive vinyl reprints</div>
+        </div>
+        <div class="news-item">
+          <div class="news-meta">Fashion &amp; Finance</div>
+          <div class="news-headline">Luxury houses post resilient holiday demand</div>
+        </div>
+      </div>
+
+      <div class="rail-card">
+        <h2 class="rail-title">Trends for you</h2>
+        <div id="sidebarTrendsList"></div>
+      </div>
+
+      <div class="rail-card">
+        <h2 class="rail-title">Who to follow</h2>
+        <div id="whoToFollowList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" data-screen="home">⌂</button>
+    <button class="mobile-nav-btn" data-screen="explore">#</button>
+    <button class="mobile-nav-btn" data-screen="notifications">♡</button>
+    <button class="mobile-nav-btn" data-screen="grok">✦</button>
+    <button class="mobile-nav-btn" data-screen="profile">◎</button>
+  </nav>
+
+  <div class="modal-backdrop" id="composerModal" hidden>
+    <div class="modal-card">
+      <div class="modal-top">
+        <button class="icon-btn" id="closeComposerBtn" type="button">✕</button>
+        <button class="primary-btn" id="modalPostSubmitBtn" type="button">Post</button>
+      </div>
+      <textarea
+        id="modalPostInput"
+        rows="4"
+        maxlength="280"
+        placeholder="Share a sports take, track drop, runway look, or market note..."
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="modal-title" id="authModalTitle">Sign in to Xdemo</h2>
+        <button class="icon-btn" id="closeAuthBtn" type="button">✕</button>
+      </div>
+      <form id="authForm" class="stack-form">
+        <label>
+          Display Name (for Sign up / Onboarding)
+          <input type="text" id="authNameInput" placeholder="e.g. Elena Vance" />
+        </label>
+        <label>
+          Handle
+          <input type="text" id="authHandleInput" required placeholder="@elena_style" />
+        </label>
+        <label>
+          Bio
+          <input type="text" id="authBioInput" placeholder="Courtside seats, vinyl, and markets." />
+        </label>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="logoutBtn" type="button">Sign out</button>
+          <button class="secondary-btn" id="signupBtn" type="button">Sign up</button>
+          <button class="primary-btn" id="loginBtn" type="submit">Log in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="editProfileModal" hidden>
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="modal-title">Edit profile</h2>
+        <button class="icon-btn" id="closeProfileModalBtn" type="button">✕</button>
+      </div>
+      <form id="editProfileForm" class="stack-form">
+        <label>
+          Name
+          <input type="text" id="editNameInput" required />
+        </label>
+        <label>
+          Bio
+          <textarea id="editBioInput" rows="3" maxlength="160"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button class="primary-btn" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
